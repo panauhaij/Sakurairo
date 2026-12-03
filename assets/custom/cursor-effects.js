@@ -1,4 +1,4 @@
-/* 自用光标特效：点击爱心 + 鼠标拖尾（原 header.php 内联，外置以启用缓存） */
+/* 自用光标特效：点击爱心（原 header.php 内联，外置以启用缓存） */
 /* ---------- 点击爱心 ---------- */
 ! function (e, t, a) { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
             function r() {
