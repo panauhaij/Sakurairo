@@ -20,7 +20,7 @@ array(
   "EDIT" => __("Action Edit (only displays while user has sufficient permissions)","sakurairo_csf"),
 ));
 
-$vision_resource_basepath = get_option('iro_options')['vision_resource_basepath'] ?? 'https://s.nmxc.ltd/sakurairo_vision/@3.0/';
+$vision_resource_basepath = get_option('iro_options')['vision_resource_basepath'] ?? 'https://cdn.auhaijpan.top/assets/Sakurairo_Vision-3.0/';
 
 $prefix = 'iro_options';
 
@@ -3708,10 +3708,10 @@ $prefix = 'iro_options';
         'title' => __('Public CDN Basepath','sakurairo_csf'),
         'label' => __('Control the basepath of Frontend Resource.','sakurairo_csf'),
         'options'     => array(
-          'https://s.nmxc.ltd/sakurairo/@'  => $vision_resource_basepath . 'options/update_source_wafpro.webp',
-          'https://fastly.jsdelivr.net/gh/mirai-mamori/Sakurairo@'  => $vision_resource_basepath . 'options/update_source_jsd.webp',
+          'https://cdn.auhaijpan.top/wp-content/themes/Sakurairo/'  => $vision_resource_basepath . 'options/update_source_wafpro.webp',
+          'https://fastly.jsdelivr.net/gh/panauhaij/Sakurairo@'  => $vision_resource_basepath . 'options/update_source_jsd.webp',
         ),
-        'default'     => 'https://s.nmxc.ltd/sakurairo/@'
+        'default'     => 'https://cdn.auhaijpan.top/wp-content/themes/Sakurairo/'
       ),
         array(        
       'id' => 'external_vendor_lib',
@@ -3725,7 +3725,7 @@ $prefix = 'iro_options';
         'type' => 'text',
         'title' => __('Vision Resource Basepath','sakurairo_csf'),
         'desc' => __('This link directory structure needs to be consistent with the <a href="https://github.com/Fuukei/Sakurairo_Vision">Sakurairo Vision</a> repositories officially provided by fuukei, otherwise some resources 404 may appear. The image source officially provided by <a href="https://waf.pro/">WAFPRO</a> is adopted by default.','sakurairo_csf'),
-        'default' => "https://s.nmxc.ltd/sakurairo_vision/@3.0/"
+        'default' => "https://cdn.auhaijpan.top/assets/Sakurairo_Vision-3.0/"
       ),
         
       )
