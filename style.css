@@ -6743,3 +6743,20 @@ a.toc-link {
     transition-duration: .001ms !important;
   }
 }
+
+/* iro: 导航菜单文字加粗 */
+.site-header .menu a,
+.nav-search-wrapper .menu a,
+.mo_nav_item .menu a,
+.mobile-nav .menu a {
+  font-weight: 700 !important;
+}
+
+/* iro: 卡片摘要统一为最多 3 行，避免长短不齐 */
+.post-excerpt p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.65em * 3);
+}

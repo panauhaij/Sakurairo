@@ -518,7 +518,14 @@ function sakura_scripts()
         if (strpos(get_option('permalink_structure'), 'index.php') !== false) {
             $index = 'index.php';
         }
-        $iro_css = $core_lib_basepath . '/css/' . $index . '?' . $sakura_header . '&' . $content_style . '&' . $wave . '&minify&' . IRO_VERSION;
+        // 动态 CSS 版本号：取样式文件最新修改时间，避免浏览器长期缓存旧样式
+        $iro_css_mtimes = [@filemtime(get_template_directory() . '/style.css')];
+        foreach ((array) glob(get_template_directory() . '/css/*.css') as $iro_cf) {
+            $iro_css_mtimes[] = @filemtime($iro_cf);
+        }
+        $iro_css_mtimes = array_filter($iro_css_mtimes);
+        $iro_css_ver = $iro_css_mtimes ? max($iro_css_mtimes) : IRO_VERSION;
+        $iro_css = $core_lib_basepath . '/css/' . $index . '?' . $sakura_header . '&' . $content_style . '&' . $wave . '&minify&' . $iro_css_ver;
         add_action('wp_head', function() use ($iro_css) {
             echo '<link rel="preload" href="' .$iro_css. '" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">';
             echo '<link rel="stylesheet" href="' . $iro_css . '">';
@@ -1832,15 +1839,22 @@ IROChatGPT\apply_chatgpt_hook();
 
 function excerpt_length($exp)
 {
-    if (!function_exists('mb_substr')) {
-        $exp = GBsubstr($exp, 0, 110);
-    } else {
-        /*
-         * To use mb_substr() function, you should uncomment "extension=php_mbstring.dll" in php.ini
-         */
-        $exp = mb_substr($exp, 0, 110);
+    global $post;
+    $text = strip_tags($exp);
+    $text = trim(preg_replace('/\s+/u', ' ', $text));
+    // 手动摘要过短时用正文补齐，避免卡片参差不齐
+    if (mb_strlen($text) < 80 && $post instanceof WP_Post) {
+        $body = strip_tags($post->post_content);
+        $body = trim(preg_replace('/\s+/u', ' ', $body));
+        if (mb_strlen($body) > mb_strlen($text)) {
+            $text = $body;
+        }
     }
-    return $exp;
+    if (mb_strlen($text) > 120) {
+        $text = mb_substr($text, 0, 120) . '…';
+    }
+    // 保留 <p> 包裹，保证 .post-excerpt p 的样式与 clamp 生效
+    return '<p>' . esc_html($text) . '</p>';
 }
 add_filter('the_excerpt', 'excerpt_length', 11);
 
