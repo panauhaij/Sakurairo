@@ -1541,30 +1541,7 @@ $sections = [
 					'less' => __('Less Quantity','Sakurairo_C'),
 				],
 			],
-			[
-				'type'     => 'switch',
-				'settings' => 'particles_effects',
-				'iro_key'  => 'particles_effects',
-				'label'    => esc_html__( 'Particles Effects', 'Sakurairo_C' ),
-			],
-			[
-				'type'     => 'code',
-				'settings' => 'particles_json',
-				'iro_key'  => 'particles_json',
-				'label'    => esc_html__( 'Particles JSON', 'Sakurairo_C' ),
-				'description' => esc_html__( 'Vist "https://vincentgarreau.com/particles.js/" for more help', 'Sakurairo_C' ),
-				'active_callback' => [
-					[
-						'setting'  => 'particles_effects',
-						'operator' => '==',
-						'value'    => true,
-					]
-				],
-				'choices'     => [
-					'language' => 'json',
-				],
-			],
-		],
+								],
     ],
 	// ====================页脚====================
 	[

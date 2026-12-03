@@ -199,25 +199,4 @@ $reception_background = iro_opt('reception_background');
 
 
 
-<!-- Particles动效 -->
-<?php if (iro_opt('particles_effects', 'true')): ?>
-  <style>
-    #particles-js {
-      width: 100%;
-      height: 100%;
-      position: fixed;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      z-index: 0;
-    }
-    #main-container {
-      position: relative;
-      z-index: 1;
-    }
-  </style>
-  <div id="particles-js"></div>
-  <script type="application/json" id="particles-js-cfg"><?php echo iro_opt('particles_json', ''); ?></script>
-  <?php endif; ?>
 </html>
