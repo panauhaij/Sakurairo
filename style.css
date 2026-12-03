@@ -6728,3 +6728,18 @@ a.toc-link {
 	color: inherit;
 	border-radius: 0px;
 }
+
+/* iro: 性能优化 —— 移动端/低性能设备关闭毛玻璃与重动画 */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
