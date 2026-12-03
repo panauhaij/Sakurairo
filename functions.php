@@ -54,7 +54,7 @@ if (!function_exists('iro_opt_update')) {
     }
 }
 
-$shared_lib_basepath = iro_opt('shared_library_basepath') ? get_template_directory_uri() : (iro_opt('lib_cdn_path', 'https://fastly.jsdelivr.net/gh/mirai-mamori/Sakurairo@') . IRO_VERSION);
+$shared_lib_basepath = iro_opt('shared_library_basepath') ? get_template_directory_uri() : (iro_opt('lib_cdn_path', 'https://fastly.jsdelivr.net/gh/panauhaij/Sakurairo@') . IRO_VERSION);
 $core_lib_basepath = iro_opt('core_library_basepath') ? get_template_directory_uri() : (iro_opt('lib_cdn_path', 'https://fastly.jsdelivr.net/gh/mirai-mamori/Sakurairo@') . IRO_VERSION);
 
 // 屏蔽php日志信息
@@ -1150,7 +1150,15 @@ if ($custom_login_switch) {
     // Add custom login styles
     function custom_login() {
         ?>
-        <style type="text/css">body.login{background-image:url('<?php echo DEFAULT_FEATURE_IMAGE(); ?>');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;}.login h1 a{background-image:url('<?php echo iro_opt('login_logo_img') ?: get_site_icon_url(); ?>') !important;background-size:contain;width:100%;max-height:100px;}.login form{box-shadow:0 1px 30px -4px #e8e8e880;border:1px solid #FFFFFF;background:rgba(255,255,255,0.8);-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);border-radius:10px;}.login form input[type=checkbox],.login input[type=password],.login input[type=text],.login input[type=email]{background:rgba(255,255,255,0.7);box-shadow:0 1px 30px -4px #e8e8e880;border:1px solid #FFFFFF;-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);font-size:15px;padding:0.6rem;border-radius:8px;}.wp-core-ui .button-primary,#wp-webauthn{background:<?php echo iro_opt('theme_skin') ?: '#FF69B4'; ?>;border-color:transparent;border-radius:6px;padding:1px 18px !important;transition:all 0.3s ease;}.wp-core-ui .button-primary:hover,#wp-webauthn:hover{background:<?php echo iro_opt('theme_skin_matching') ?: '#FF69B4'; ?>;border-color:transparent;transition:all 0.3s ease;}.vaptchaContainer{margin:5px 0 20px;}.login form .forgetmenot{margin-top: 6px;}.login .button.wp-hide-pw .dashicons{color:<?php echo iro_opt('theme_skin') ?: '#FF69B4'; ?>;}#language-switcher{color:<?php echo iro_opt('theme_skin') ?: '#FF69B4'; ?>;backdrop-filter:none;-webkit-backdrop-filter:none;}.login #nav{font-size:12px;padding:8px 12px;background:rgba(255,255,255,0.7);box-shadow:0 1px 30px -4px #e8e8e8;border:1px solid #FFFFFF;-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);width:fit-content;border-radius:8px;margin:auto;margin-top:-13%;}.login #backtoblog{display:none;}.captcha{display:flex !important;align-items:center;margin-bottom:20px !important;margin-top:10px;gap:10px;}.login form input[name=yzm]{margin:0;}.login label{margin-bottom:5px;}.wp-webauthn-notice{height: 40px !important;margin-bottom: 15px;}#wp-webauthn span{color:#fff;}.vp-dark-btn.vp-basic-btn{border-radius: 8px !important;}</style>
+        <style type="text/css">body.login{background-image:url('<?php echo DEFAULT_FEATURE_IMAGE(); ?>');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;}.login h1 a{background-image:url('<?php echo iro_opt('login_logo_img') ?: get_site_icon_url(); ?>') !important;background-size:contain;width:100%;max-height:100px;}.login form{box-shadow:0 1px 30px -4px #e8e8e880;border:1px solid #FFFFFF;background:rgba(255,255,255,0.8);-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);border-radius:10px;}.login form input[type=checkbox],.login input[type=password],.login input[type=text],.login input[type=email]{background:rgba(255,255,255,0.7);box-shadow:0 1px 30px -4px #e8e8e880;border:1px solid #FFFFFF;-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);font-size:15px;padding:0.6rem;border-radius:8px;}.wp-core-ui .button-primary,#wp-webauthn{background:<?php echo iro_opt('theme_skin') ?: '#FF69B4'; ?>;border-color:transparent;border-radius:6px;padding:1px 18px !important;transition:all 0.3s ease;}.wp-core-ui .button-primary:hover,#wp-webauthn:hover{background:<?php echo iro_opt('theme_skin_matching') ?: '#FF69B4'; ?>;border-color:transparent;transition:all 0.3s ease;}.vaptchaContainer{margin:5px 0 20px;}.login form .forgetmenot{margin-top: 6px;}.login .button.wp-hide-pw .dashicons{color:<?php echo iro_opt('theme_skin') ?: '#FF69B4'; ?>;}#language-switcher{color:<?php echo iro_opt('theme_skin') ?: '#FF69B4'; ?>;backdrop-filter:none;-webkit-backdrop-filter:none;}.login #nav{font-size:12px;padding:8px 12px;background:rgba(255,255,255,0.7);box-shadow:0 1px 30px -4px #e8e8e8;border:1px solid #FFFFFF;-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);width:fit-content;border-radius:8px;margin:auto;margin-top:-13%;}.login #backtoblog{display:none;}.captcha{display:flex !important;align-items:center;margin-bottom:20px !important;margin-top:10px;gap:10px;}.login form input[name=yzm]{margin:0;}.login label{margin-bottom:5px;}.wp-webauthn-notice{height: 40px !important;margin-bottom: 15px;}#wp-webauthn span{color:#fff;}.vp-dark-btn.vp-basic-btn{border-radius: 8px !important;}
+			
+			        /* 覆盖“记住我”复选框的对勾颜色 - 只影响登录页 */
+        .login form #rememberme:checked::before {
+            content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23A545CC%27%2F%3E%3C%2Fsvg%3E") / '' !important;
+        }
+			
+			
+			</style>
         <?php
     }
     add_action('login_head', 'custom_login');
@@ -2158,11 +2166,17 @@ function custom_admin_open_sans_style()
 }
 add_action('admin_head', 'custom_admin_open_sans_style');
 
-// WordPress Custom Font @ Admin
+// WordPress Custom Font @ Admin (替换为 HarmonyOS Sans SC)
 function custom_admin_open_sans_font()
 {
-    echo '<link href="https://' . iro_opt('gfonts_api', 'fonts.googleapis.com') . '/css?family=Noto+Serif+SC&display=swap" rel="stylesheet">' . PHP_EOL;
-    echo '<style>body, #wpadminbar *:not([class="ab-icon"]), .wp-core-ui, .media-menu, .media-frame *, .media-modal *{font-family: "Noto Serif SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;}</style>' . PHP_EOL;
+    // 只加载你的 HarmonyOS 字体
+    echo '<link rel="stylesheet" href="https://cdn.auhaijpan.top/assets/fonts/HarmonyOS_Sans_SC/HarmonyOS_Sans_SC_font.css">' . PHP_EOL;
+    // 后台全部使用 HarmonyOS 字体
+    echo '<style>
+    body, #wpadminbar *:not([class="ab-icon"]), .wp-core-ui, .media-menu, .media-frame *, .media-modal * {
+        font-family: "HarmonyOS Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    }
+    </style>' . PHP_EOL;
 }
 add_action('admin_head', 'custom_admin_open_sans_font');
 
@@ -2180,8 +2194,8 @@ add_action('wp_head', 'custom_admin_open_sans_font_frontend_toolbar');
 function custom_admin_open_sans_font_login_page()
 {
     if (stripos($_SERVER["SCRIPT_NAME"], strrchr(wp_login_url(), '/')) !== false) {
-        echo '<link href="https://' . iro_opt('gfonts_api', 'fonts.googleapis.com') . '/css?family=Noto+Serif+SC&display=swap" rel="stylesheet">' . PHP_EOL;
-        echo '<style>body{font-family: "Noto Serif SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;}</style>' . PHP_EOL;
+        echo '<link href="https://cdn.auhaijpan.top/assets/fonts/HarmonyOS_Sans_SC/HarmonyOS_Sans_SC_font.css" rel="stylesheet">' . PHP_EOL;
+        echo '<style>body{font-family: "HarmonyOS Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;}</style>' . PHP_EOL;
     }
 }
 add_action('login_head', 'custom_admin_open_sans_font_login_page');
@@ -4524,3 +4538,83 @@ function iro_action_operator()
 }
 iro_action_operator();
 
+/**
+ * 为文章内图片自动添加 alt 属性
+ * 优先使用图片文件名（无扩展名）作为 alt 文本
+ */
+function auto_add_alt_to_images($content) {
+    // 查找所有 img 标签
+    preg_match_all('/<img[^>]+>/i', $content, $img_tags);
+    
+    if (!empty($img_tags[0])) {
+        foreach ($img_tags[0] as $img_tag) {
+            // 检查是否有非空的 alt 属性（包括 alt="" 也会被替换）
+            if (preg_match('/alt=["\'][^"\']*["\']/i', $img_tag, $alt_match)) {
+                $alt_value = $alt_match[0];
+                // 如果 alt 是空的（alt="" 或 alt=''），也替换掉
+                if (strpos($alt_value, 'alt=""') !== false || strpos($alt_value, "alt=''") !== false) {
+                    // 空的 alt，继续往下执行替换
+                } else {
+                    // 有实际内容的 alt，跳过
+                    continue;
+                }
+            }
+            
+            // 提取图片 URL
+            if (preg_match('/src=["\']([^"\']+)["\']/i', $img_tag, $src_match)) {
+                $img_url = $src_match[1];
+                // 获取文件名（不含扩展名）作为 alt 文本
+                $filename = basename($img_url);
+                $alt_text = pathinfo($filename, PATHINFO_FILENAME);
+                // 清理一下：将连字符、下划线替换为空格
+                $alt_text = str_replace(['-', '_'], ' ', $alt_text);
+                
+                // 如果原标签已经有空的 alt，先移除它
+                $new_img_tag = preg_replace('/alt=["\'][^"\']*["\']/i', '', $img_tag);
+                // 再添加新的 alt 属性
+                $new_img_tag = str_replace('<img', '<img alt="' . esc_attr($alt_text) . '"', $new_img_tag);
+                $content = str_replace($img_tag, $new_img_tag, $content);
+            }
+        }
+    }
+    
+    return $content;
+}
+add_filter('the_content', 'auto_add_alt_to_images', 99);
+
+
+/**
+ * 将文章内的图片链接替换为 CDN 地址（完整版 - 支持 srcset 内多条 URL）
+ */
+function replace_images_to_cdn_enhanced($content) {
+    if (empty($content)) {
+        return $content;
+    }
+    
+    $old_domain = 'https://auhaijpan.top';
+    $new_domain = 'https://cdn.auhaijpan.top';
+    
+    // 1. 处理 src 和 srcset 属性（包括 srcset 中的多个 URL）
+    // 匹配 src="..." 或 srcset="..." 里面的所有 https://auhaijpan.top 开头的路径
+    $content = preg_replace_callback(
+        '/(src|srcset)=["\']([^"\']*)["\']/i',
+        function($matches) use ($old_domain, $new_domain) {
+            // 替换属性值中的所有原域名为 CDN 域名
+            $new_value = str_replace($old_domain, $new_domain, $matches[2]);
+            return $matches[1] . '="' . $new_value . '"';
+        },
+        $content
+    );
+    
+    // 2. 处理 a 标签中指向图片的 href
+    $content = preg_replace_callback(
+        '/(<a[^>]+href=["\'])https:\/\/auhaijpan\.top(\/wp-content\/uploads\/[^"\']+\.(jpg|png|jpeg|webp|gif)(?:\?[^"\']*)?["\'])/i',
+        function($matches) use ($new_domain) {
+            return $matches[1] . $new_domain . $matches[2];
+        },
+        $content
+    );
+    
+    return $content;
+}
+add_filter('the_content', 'replace_images_to_cdn_enhanced', 999);

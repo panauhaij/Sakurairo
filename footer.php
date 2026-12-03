@@ -33,8 +33,8 @@ $reception_background = iro_opt('reception_background');
                   timer_stop(0, 3), get_num_queries(), memory_get_peak_usage() / 1024 / 1024
                 ); ?>
               </p>
-          <?php endif; ?>
-          
+          <?php endif; ?>  
+		  
           <?php if (iro_opt('footer_upyun', 'true')): ?>
             <p class="cdn-provider">
               <span>本网站由</span>
@@ -190,6 +190,64 @@ $reception_background = iro_opt('reception_background');
       document.addEventListener("pjax:complete",switch_blur_object);
     </script>
 <?php endif; ?>
+
+
+<!-- ========== 灯箱代码（点击图片也可关闭） ========== -->
+<script>
+(function() {
+    // 防止重复绑定
+    if (window.__lightboxInited) return;
+    window.__lightboxInited = true;
+    
+    document.addEventListener('click', function(e) {
+        var link = e.target.closest('a');
+        if (link && link.href && /\.(png|jpg|jpeg|webp|gif)$/i.test(link.href)) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // 关闭已存在的灯箱
+            if (window.__currentOverlay) {
+                try { document.body.removeChild(window.__currentOverlay); } catch(e) {}
+                window.__currentOverlay = null;
+            }
+            
+            var overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:99999;display:flex;align-items:center;justify-content:center;cursor:pointer';
+            
+            var img = document.createElement('img');
+            img.src = link.href;
+            img.style.maxWidth = '90%';
+            img.style.maxHeight = '90%';
+            img.style.borderRadius = '8px';
+            // 👇 添加这行：给图片也加上关闭功能
+            img.style.cursor = 'pointer';
+            
+            // 👇 图片点击关闭灯箱
+            img.onclick = function(e) {
+                e.stopPropagation();  // 防止事件冒泡到 overlay
+                if (overlay && overlay.parentNode) {
+                    document.body.removeChild(overlay);
+                    window.__currentOverlay = null;
+                }
+            };
+            
+            overlay.appendChild(img);
+            overlay.onclick = function(e) {
+                // 点击黑色背景关闭
+                if (e.target === overlay) {
+                    document.body.removeChild(overlay);
+                    window.__currentOverlay = null;
+                }
+            };
+            
+            document.body.appendChild(overlay);
+            window.__currentOverlay = overlay;
+        }
+    });
+})();
+</script>
+<!-- ========== 灯箱代码结束 ========== -->
+
 <!-- Particles动效 -->
 <?php if (iro_opt('particles_effects', 'true')): ?>
   <style>
@@ -211,4 +269,4 @@ $reception_background = iro_opt('reception_background');
   <div id="particles-js"></div>
   <script type="application/json" id="particles-js-cfg"><?php echo iro_opt('particles_json', ''); ?></script>
   <?php endif; ?>
-</html>
+</html>
