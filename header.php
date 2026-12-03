@@ -105,13 +105,13 @@ document.addEventListener('visibilitychange',function(){
 				</script>
 		    <!-- 网页鼠标点击特效（爱心） -->
     <script type="text/javascript">
-         ! function (e, t, a) {
+         ! function (e, t, a) { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
             function r() {
                 for (var e = 0; e < s.length; e++) s[e].alpha <= 0 ? (t.body.removeChild(s[e].el), s.splice(e, 1)) : (s[
                         e].y--, s[e].scale += .004, s[e].alpha -= .013, s[e].el.style.cssText = "left:" + s[e].x +
                     "px;top:" + s[e].y + "px;opacity:" + s[e].alpha + ";transform:scale(" + s[e].scale + "," + s[e]
                     .scale + ") rotate(45deg);background:" + s[e].color + ";z-index:99999");
-                requestAnimationFrame(r)
+                if (s.length > 0) { requestAnimationFrame(r); } else { window.__heartRunning = false; }
             }
  
             function n() {
@@ -130,7 +130,7 @@ document.addEventListener('visibilitychange',function(){
                     scale: 1,
                     alpha: 1,
                     color: c()
-                }), t.body.appendChild(a)
+                }), t.body.appendChild(a); if (!window.__heartRunning) { window.__heartRunning = true; requestAnimationFrame(r); }
             }
  
             function i(e) {
@@ -161,13 +161,15 @@ document.addEventListener('visibilitychange',function(){
 	<!-- 鼠标拖尾特效 -->
 	 <span class="js-cursor-container"></span>
     <script>
-        (function fairyDustCursor() {
+        (function fairyDustCursor() { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
  
             var possibleColors = ["#D61C59", "#E7D84B", "#1B8798"]
             var width = window.innerWidth;
             var height = window.innerHeight;
             var cursor = { x: width / 2, y: width / 2 };
             var particles = [];
+            var running = false;
+            var lastSpawn = 0;
  
             function init() {
                 bindEvents();
@@ -187,7 +189,7 @@ document.addEventListener('visibilitychange',function(){
  
             function onMouseMove(e) {
                 cursor.x = e.clientX;
-                cursor.y = e.clientY;
+                cursor.y = e.clientY; var __now = Date.now(); if (__now - lastSpawn < 45 || particles.length > 60) { return; } lastSpawn = __now;
  
                 addParticle(cursor.x, cursor.y, possibleColors[Math.floor(Math.random() * possibleColors.length)]);
             }
@@ -195,7 +197,7 @@ document.addEventListener('visibilitychange',function(){
             function addParticle(x, y, color) {
                 var particle = new Particle();
                 particle.init(x, y, color);
-                particles.push(particle);
+                particles.push(particle); if (!running) { running = true; requestAnimationFrame(loop); }
             }
  
             function updateParticles() {
@@ -215,10 +217,7 @@ document.addEventListener('visibilitychange',function(){
  
             }
  
-            function loop() {
-                requestAnimationFrame(loop);
-                updateParticles();
-            }
+            function loop() { updateParticles(); if (particles.length > 0) { requestAnimationFrame(loop); } else { running = false; } }
  
             /**
              * Particles
