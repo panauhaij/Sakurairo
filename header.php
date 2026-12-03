@@ -103,7 +103,6 @@ document.addEventListener('visibilitychange',function(){
     }
 });
 				</script>
-		    <span class="js-cursor-container"></span>
 <script src="<?php echo esc_url(get_template_directory_uri() . '/assets/custom/cursor-effects.js?v=' . (file_exists(get_template_directory() . '/assets/custom/cursor-effects.js') ? filemtime(get_template_directory() . '/assets/custom/cursor-effects.js') : '1')); ?>"></script>
 <?php if (iro_opt('google_analytics_id')) : ?>
         <!-- Global site tag (gtag.js) - Google Analytics -->
