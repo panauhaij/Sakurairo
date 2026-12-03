@@ -308,7 +308,7 @@ document.addEventListener('visibilitychange',function(){
         if (strlen($script_leep_loading_list) > 0) :
     ?>
             <script>
-                const srcs = `<?php echo iro_opt("pjax_keep_loading"); ?>`;
+                const srcs = <?php echo wp_json_encode((string) iro_opt("pjax_keep_loading")); ?>;
                 document.addEventListener("pjax:complete", () => {
                     srcs.split(/[\n,]+/).forEach(path => {
                         path = path.trim();

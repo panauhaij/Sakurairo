@@ -3644,6 +3644,10 @@ $prefix = 'iro_options';
     'icon'        => 'fa fa-paperclip',
     'fields'      => array(
         array(
+          'type'    => 'content',
+          'content' => '<p style="margin:0 0 6px">当前主题版本：<strong>' . esc_html(defined('IRO_VERSION') ? IRO_VERSION : wp_get_theme()->get('Version')) . '</strong>　·　自用分支 v3.0.11-local.1</p>',
+        ),
+        array(
         'id'          => 'iro_update_source',
         'type'        => 'image_select',
         'title' => __('Theme Update Source','sakurairo_csf'),
