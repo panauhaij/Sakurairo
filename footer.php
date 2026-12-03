@@ -60,6 +60,8 @@ $reception_background = iro_opt('reception_background');
           <?php endif; ?>
         <a href="https://github.com/mirai-mamori/Sakurairo" rel="noopener" target="_blank">Theme Sakurairo</a>
         <a href="https://docs.fuukei.org/" rel="noopener" target="_blank">by Fuukei</a>
+        <span style="opacity:.5;margin:0 6px">·</span>
+        <a href="https://github.com/panauhaij/Sakurairo" rel="noopener" target="_blank">Customized by 樱落君归</a>
       </div>
     </div><!-- .site-info -->
   </footer><!-- #colophon -->
