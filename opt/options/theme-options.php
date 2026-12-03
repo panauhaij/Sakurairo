@@ -3645,7 +3645,7 @@ $prefix = 'iro_options';
     'fields'      => array(
         array(
           'type'    => 'content',
-          'content' => '<p style="margin:0 0 6px">当前主题版本：<strong>' . esc_html(defined('IRO_VERSION') ? IRO_VERSION : wp_get_theme()->get('Version')) . '</strong>　·　自用分支 v3.0.11-local.1</p>',
+          'content' => '<p style="margin:0 0 6px">当前主题版本：<strong>' . esc_html(defined('IRO_VERSION') ? IRO_VERSION : wp_get_theme()->get('Version')) . '</strong>　·　自用分支（panauhaij fork）</p>',
         ),
         array(
         'id'          => 'iro_update_source',
