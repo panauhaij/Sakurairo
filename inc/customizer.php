@@ -1672,13 +1672,6 @@ $sections = [
 				'description' => esc_html__('Enabled by default, when loading page there will be a progress bar alert','Sakurairo_C'),
 			],
 			[
-				'type'     => 'switch',
-				'settings' => 'smoothscroll_option',
-				'iro_key'  => 'smoothscroll_option',
-				'label'    => esc_html__( 'Global Smooth Scroll', 'Sakurairo_C' ),
-				'description' => esc_html__('Enabled by default, page scrolling will be smoother','Sakurairo_C'),
-			],
-			[
 				'type'     => 'select',
 				'settings' => 'pagenav_style',
 				'iro_key'  => 'pagenav_style',

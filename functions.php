@@ -54,7 +54,6 @@ if (!function_exists('iro_opt_update')) {
     }
 }
 
-$shared_lib_basepath = iro_opt('shared_library_basepath') ? get_template_directory_uri() : (iro_opt('lib_cdn_path', 'https://fastly.jsdelivr.net/gh/panauhaij/Sakurairo@') . IRO_VERSION);
 $core_lib_basepath = iro_opt('core_library_basepath') ? get_template_directory_uri() : (iro_opt('lib_cdn_path', 'https://fastly.jsdelivr.net/gh/mirai-mamori/Sakurairo@') . IRO_VERSION);
 
 // 屏蔽php日志信息
@@ -85,7 +84,7 @@ function UpdateCheck($url, $flag = 'Sakurairo')
 }
 switch (iro_opt('iro_update_source')) {
     case 'github':
-        $iroThemeUpdateChecker = UpdateCheck('https://github.com/mirai-mamori/Sakurairo', 'Sakurairo');
+        $iroThemeUpdateChecker = UpdateCheck('https://github.com/panauhaij/Sakurairo', 'Sakurairo');
         break;
     case 'upyun':
         $iroThemeUpdateChecker = UpdateCheck('https://api.fuukei.org/update/jsdelivr.json');
@@ -501,7 +500,6 @@ add_action('after_setup_theme', 'akina_content_width', 0);
 function sakura_scripts()
 {
     global $core_lib_basepath;
-    global $shared_lib_basepath;
 
     // 预加载主要样式文件
     if(iro_opt('dev_mode',false) == false) { // 压缩并缓存主题样式
@@ -602,10 +600,6 @@ function sakura_scripts()
         );
     }
     
-    // 平滑滚动脚本优化为延迟加载
-    if (iro_opt('smoothscroll_option')) {
-        wp_enqueue_script('SmoothScroll', $shared_lib_basepath . '/js/smoothscroll.js', array(), IRO_VERSION . iro_opt('cookie_version', ''), true);
-    }
 }
 add_action('wp_enqueue_scripts', 'sakura_scripts');
 
@@ -1718,9 +1712,27 @@ add_action('wp_ajax_nopriv_siren_private', 'siren_private');
 add_action('wp_ajax_siren_private', 'siren_private');
 function siren_private()
 {
-    $comment_id = $_POST["p_id"];
-    $action = $_POST["p_action"];
-    if ($action == 'set_private') {
+    // 安全修复：校验 nonce + 评论归属，避免匿名用户批量隐藏他人评论
+    if (!wp_verify_nonce($_POST['_wpnonce'] ?? '', 'wp_rest')) {
+        wp_die('forbidden', 'Forbidden', array('response' => 403));
+    }
+    $comment_id = absint($_POST['p_id'] ?? 0);
+    $action     = sanitize_key($_POST['p_action'] ?? '');
+    $comment    = $comment_id ? get_comment($comment_id) : null;
+    if (!$comment) {
+        wp_die('not found', 'Not Found', array('response' => 404));
+    }
+    $uid      = get_current_user_id();
+    $is_owner = ($uid && (int) $comment->user_id === $uid);
+    if (!$uid) {
+        $commenter = wp_get_current_commenter();
+        $is_owner  = !empty($commenter['comment_author_email'])
+            && strcasecmp($commenter['comment_author_email'], $comment->comment_author_email) === 0;
+    }
+    if (!$is_owner && !current_user_can('manage_options')) {
+        wp_die('forbidden', 'Forbidden', array('response' => 403));
+    }
+    if ($action === 'set_private') {
         update_comment_meta($comment_id, '_private', 'true');
         $i_private = get_comment_meta($comment_id, '_private', true);
         echo empty($i_private) ? '是' : '否';
@@ -1848,96 +1860,6 @@ add_action('admin_enqueue_scripts', 'admin_ini');
 /**
  * 在提供权限的情况下，为管理员用户显示通知并更新 meta 值
  */
-function theme_admin_notice_callback()
-{
-    // 判断当前用户是否为管理员
-    if (!current_user_can('manage_options')) {
-        return;
-    }
-
-    // 读取 meta 值
-    $meta_value = get_user_meta(get_current_user_id(), 'theme_admin_notice', true);
-
-    // 判断 meta 值是否存在
-    if ($meta_value) {
-        return; // 如果存在，退出函数，避免重复加载通知
-    }
-
-    // 显示通知
-    $theme_name = 'Sakurairo';
-    switch (get_user_locale()) {
-        case 'zh_CN':
-            $thankyou = '感谢你使用 ' . $theme_name . ' 主题！这里有一些需要你的许可的东西(*/ω＼*)';
-            $dislike = '不，谢谢';
-            $allow_send = '允许发送你的主题版本数据以便官方统计';
-            break;
-
-        case 'zh_TW':
-            $thankyou = '感謝你使用 ' . $theme_name . ' 主題！以下是一些需要你許可的內容。';
-            $dislike = '謝謝，不用了';
-            $allow_send = '允許出於統計目的發送主題版本数据';
-            break;
-
-        case 'ja':
-        case 'ja_JP':
-            $thankyou = 'ご使用いただきありがとうございます！以下は、あなたの許可が必要なコンテンツです。';
-            $dislike = 'いいえ、結構です';
-            $allow_send = '統計目的のためにあなたのテーマバージョンを送信することを許可する';
-            break;
-
-        default:
-            $thankyou = 'Thank you for using the ' . $theme_name . ' theme! There is something that needs your approval.';
-            $dislike = 'No, thanks';
-            $allow_send = 'Allow sending your theme version for statistical purposes';
-            break;
-    }
-    ?>
-                                <div class="notice notice-success" id="send-ver-tip">
-                                    <p><?php echo $thankyou; ?></p>
-                                    <button class="button" onclick="dismiss_notice()"><?php echo $dislike; ?></button>
-                                    <button class="button" onclick="update_option()"><?php echo $allow_send; ?></button>
-                                </div>
-                                <script>
-                                    function dismiss_notice() {
-                                        // 隐藏通知
-                                        document.getElementById( "send-ver-tip" ).style.display = "none";
-                                        // 写入 1 到 meta
-                                        var data = new FormData();
-                                        data.append( 'action', 'update_theme_admin_notice_meta' );
-                                        data.append( 'user_id', '<?php echo get_current_user_id(); ?>' );
-                                        data.append( 'meta_key', 'theme_admin_notice' );
-                                        data.append( 'meta_value', '1' );
-                                        fetch( '<?php echo admin_url('admin-ajax.php'); ?>', {
-                                            method: 'POST',
-                                            body: data
-                                        } );
-                                    }
-
-                                    function update_option() {
-                                        // 隐藏通知
-                                        document.getElementById( "send-ver-tip" ).style.display = "none";
-                                        // 发送 AJAX 请求
-                                        var xhr = new XMLHttpRequest();
-                                        xhr.open( "POST", "<?php echo admin_url('admin-ajax.php'); ?>", true );
-                                        xhr.setRequestHeader( "Content-Type", "application/x-www-form-urlencoded" );
-                                        xhr.send( "action=update_theme_option&option=send_theme_version&value=true" );
-
-                                        // 写入 1 到 meta
-                                        var data = new FormData();
-                                        data.append( 'action', 'update_theme_admin_notice_meta' );
-                                        data.append( 'user_id', '<?php echo get_current_user_id(); ?>' );
-                                        data.append( 'meta_key', 'theme_admin_notice' );
-                                        data.append( 'meta_value', '1' );
-                                        fetch( '<?php echo admin_url('admin-ajax.php'); ?>', {
-                                            method: 'POST',
-                                            body: data
-                                        } );
-                                    }
-                                </script>
-                                <?php
-}
-add_action('admin_notices', 'theme_admin_notice_callback');
-
 /**
  * 检查父主题文件夹名称是否正确
  * 如果名称不正确，尝试重命名或显示管理员警告信息
@@ -2089,34 +2011,7 @@ function theme_folder_check_on_admin_init() {
 add_action('admin_init', 'theme_folder_check_on_admin_init');
 
 // AJAX 处理函数 - 更新主题选项
-add_action('wp_ajax_update_theme_option', 'update_theme_option');
-function update_theme_option()
-{
-    if (!isset($_POST['option']) || !isset($_POST['value'])) {
-        wp_die('Missing required parameters');
-    }
-
-    $option = $_POST['option'];
-    $value = sanitize_text_field($_POST['value']);
-    iro_opt_update($option, $value);
-    wp_die();
-}
-
 // AJAX 处理函数 - 写入 theme_admin_notice 元值
-add_action('wp_ajax_update_theme_admin_notice_meta', 'update_theme_admin_notice_meta');
-function update_theme_admin_notice_meta()
-{
-    if (!isset($_POST['user_id']) || !isset($_POST['meta_key']) || !isset($_POST['meta_value'])) {
-        wp_die('Missing required parameters');
-    }
-
-    $user_id = $_POST['user_id'];
-    $meta_key = $_POST['meta_key'];
-    $meta_value = sanitize_text_field($_POST['meta_value']);
-    update_user_meta($user_id, $meta_key, $meta_value);
-    wp_die();
-}
-
 // 主动resize触发wp_scripts后台排版修正，防止左侧导航栏飞出
 add_action('admin_footer',function() {
     ?><script>
@@ -2692,33 +2587,6 @@ function permalink_tip()
 add_action('admin_notices', 'permalink_tip');
 //code end
 
-//发送主题版本号 
-function send_theme_version()
-{
-    $theme = wp_get_theme();
-    $version = $theme->get('Version');
-    $data = array(
-        'date' => date('Y-m-d H:i:s'),
-        'version' => $version
-    );
-    $args = array(
-        'body' => $data,
-        'timeout' => '5',
-        'redirection' => '5',
-        'httpversion' => '1.0',
-        'blocking' => true,
-        'headers' => array(),
-        'cookies' => array()
-    );
-    wp_remote_post('https://api.fuukei.org/version-stat/index.php', $args);
-}
-
-if (iro_opt('send_theme_version') == '1') {
-    if (!wp_next_scheduled('daily_event')) {
-        wp_schedule_event(time(), 'daily', 'daily_event');
-    }
-    add_action('daily_event', 'send_theme_version');
-}
 
 //解析短代码  
 function register_shortcodes() {
@@ -4555,42 +4423,29 @@ iro_action_operator();
  * 优先使用图片文件名（无扩展名）作为 alt 文本
  */
 function auto_add_alt_to_images($content) {
-    // 查找所有 img 标签
-    preg_match_all('/<img[^>]+>/i', $content, $img_tags);
-    
-    if (!empty($img_tags[0])) {
-        foreach ($img_tags[0] as $img_tag) {
-            // 检查是否有非空的 alt 属性（包括 alt="" 也会被替换）
-            if (preg_match('/alt=["\'][^"\']*["\']/i', $img_tag, $alt_match)) {
-                $alt_value = $alt_match[0];
-                // 如果 alt 是空的（alt="" 或 alt=''），也替换掉
-                if (strpos($alt_value, 'alt=""') !== false || strpos($alt_value, "alt=''") !== false) {
-                    // 空的 alt，继续往下执行替换
-                } else {
-                    // 有实际内容的 alt，跳过
-                    continue;
-                }
-            }
-            
-            // 提取图片 URL
-            if (preg_match('/src=["\']([^"\']+)["\']/i', $img_tag, $src_match)) {
-                $img_url = $src_match[1];
-                // 获取文件名（不含扩展名）作为 alt 文本
-                $filename = basename($img_url);
-                $alt_text = pathinfo($filename, PATHINFO_FILENAME);
-                // 清理一下：将连字符、下划线替换为空格
-                $alt_text = str_replace(['-', '_'], ' ', $alt_text);
-                
-                // 如果原标签已经有空的 alt，先移除它
-                $new_img_tag = preg_replace('/alt=["\'][^"\']*["\']/i', '', $img_tag);
-                // 再添加新的 alt 属性
-                $new_img_tag = str_replace('<img', '<img alt="' . esc_attr($alt_text) . '"', $new_img_tag);
-                $content = str_replace($img_tag, $new_img_tag, $content);
-            }
+    if (empty($content) || false === stripos($content, '<img')) { return $content; }
+    return preg_replace_callback('/<img\b[^>]*>/i', function ($m) {
+        $tag = $m[0];
+        if (preg_match('/\balt\s*=\s*(["\'])(.*?)\1/is', $tag, $alt) && trim($alt[2]) !== '') {
+            return $tag;
         }
-    }
-    
-    return $content;
+        if (!preg_match('/\bsrc\s*=\s*(["\'])(.*?)\1/is', $tag, $src)) { return $tag; }
+        $path = parse_url(html_entity_decode($src[2]), PHP_URL_PATH);
+        if (!$path) { return $tag; }
+        $name = pathinfo(basename($path), PATHINFO_FILENAME);
+        $name = preg_replace('/-\d+x\d+$/', '', $name);
+        $name = preg_replace('/^\d{8,}[-_ ]*/', '', $name);
+        $name = rawurldecode($name);
+        $name = trim(str_replace(array('-', '_'), ' ', $name));
+        if ($name === '' || preg_match('/^\d+$/', $name) || preg_match('/^[a-f0-9]{16,}$/i', $name)) {
+            return $tag;
+        }
+        $name = esc_attr($name);
+        if (preg_match('/\balt\s*=/i', $tag)) {
+            return preg_replace('/\balt\s*=\s*(["\'])(.*?)\1/is', 'alt="' . $name . '"', $tag, 1);
+        }
+        return preg_replace('/<img\b/i', '<img alt="' . $name . '"', $tag, 1);
+    }, $content);
 }
 add_filter('the_content', 'auto_add_alt_to_images', 99);
 
@@ -4599,34 +4454,28 @@ add_filter('the_content', 'auto_add_alt_to_images', 99);
  * 将文章内的图片链接替换为 CDN 地址（完整版 - 支持 srcset 内多条 URL）
  */
 function replace_images_to_cdn_enhanced($content) {
-    if (empty($content)) {
-        return $content;
-    }
-    
-    $old_domain = 'https://auhaijpan.top';
-    $new_domain = 'https://cdn.auhaijpan.top';
-    
-    // 1. 处理 src 和 srcset 属性（包括 srcset 中的多个 URL）
-    // 匹配 src="..." 或 srcset="..." 里面的所有 https://auhaijpan.top 开头的路径
+    if (empty($content)) { return $content; }
+    $site = wp_parse_url(home_url(), PHP_URL_HOST);
+    if (!$site) { return $content; }
+    $cdn = 'cdn.' . $site;
+    $attrs = 'src|srcset|data-src|data-srcset|poster';
+    $map = array(
+        'https://' . $site => 'https://' . $cdn,
+        'http://' . $site  => 'https://' . $cdn,
+        '//' . $site       => '//' . $cdn,
+    );
     $content = preg_replace_callback(
-        '/(src|srcset)=["\']([^"\']*)["\']/i',
-        function($matches) use ($old_domain, $new_domain) {
-            // 替换属性值中的所有原域名为 CDN 域名
-            $new_value = str_replace($old_domain, $new_domain, $matches[2]);
-            return $matches[1] . '="' . $new_value . '"';
+        '/\b(' . $attrs . ')\s*=\s*(["\'])(.*?)\2/is',
+        function ($m) use ($map) {
+            return $m[1] . '=' . $m[2] . str_replace(array_keys($map), array_values($map), $m[3]) . $m[2];
         },
         $content
     );
-    
-    // 2. 处理 a 标签中指向图片的 href
     $content = preg_replace_callback(
-        '/(<a[^>]+href=["\'])https:\/\/auhaijpan\.top(\/wp-content\/uploads\/[^"\']+\.(jpg|png|jpeg|webp|gif)(?:\?[^"\']*)?["\'])/i',
-        function($matches) use ($new_domain) {
-            return $matches[1] . $new_domain . $matches[2];
-        },
+        '/(<a\b[^>]*\bhref\s*=\s*)(["\'])(?:https?:)?\/\/' . preg_quote($site, '/') . '(\/wp-content\/uploads\/[^"\']+?\.(?:jpg|jpeg|png|webp|gif|avif)(?:\?[^"\']*)?)\2/i',
+        function ($m) use ($cdn) { return $m[1] . $m[2] . 'https://' . $cdn . $m[3] . $m[2]; },
         $content
     );
-    
     return $content;
 }
 add_filter('the_content', 'replace_images_to_cdn_enhanced', 999);

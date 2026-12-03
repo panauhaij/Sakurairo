@@ -37,28 +37,7 @@ $prefix = 'iro_options';
     'menu_slug'  => 'iro_options',
   ) );
 
-  Sakurairo_CSF::createSection($prefix, array(
-    'title' => __('Hello!','sakurairo_csf'),
-    'icon'        => 'fa fa-podcast',
-    'fields'      => array(
-
-      array(
-        'type'    => 'heading',
-        'content' => __('Thank you to everyone who supports us!','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<a href="https://afdian.com/a/mamori"><img alt="afdian" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/afdian.webp"></a><a href="https://liberapay.com/furina/donate"><img alt="liberapay" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/liberapay.webp"></a><a href="https://app.unifans.io/c/somekawahitomi"><img alt="unifans" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/unifans.webp"></a>','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<img src="https://fuukei-api.nyat.icu/api/sponsors"  alt="Sponsor" width="100%" height="100%" />','sakurairo_csf'),
-      ),
-
-    )
-  ) );
+  
 
   Sakurairo_CSF::createSection( $prefix, array(
     'id'    => 'preliminary',
@@ -1330,13 +1309,7 @@ $prefix = 'iro_options';
         'default' => true
       ),
 
-      array(
-        'id' => 'smoothscroll_option',
-        'type' => 'switcher',
-        'title' => __('Global Smooth Scroll','sakurairo_csf'),
-        'label' => __('Enabled by default, page scrolling will be smoother','sakurairo_csf'),
-        'default' => true
-      ),
+      
 
       array(
         'id' => 'pagenav_style',
@@ -3486,217 +3459,19 @@ $prefix = 'iro_options';
     )
   ) );
 
-  Sakurairo_CSF::createSection( $prefix, array(
-    'parent' => 'others', 
-    'title' => __('ChatGPT Options','sakurairo_csf'),
-    'icon' => 'fas fa-atom',
-    'fields' => array(
-
-      array(
-        'type' => 'submessage',
-        'style' => 'info',
-        'content' => __('You can click <a href="https://docs.fuukei.org/Sakurairo/Others/#ChatGPT%E8%AE%BE%E7%BD%AE">here</a> to learn how to set the options on this page','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<img src="https://s.nmxc.ltd/sakurairo_vision/@3.0/options/postchat.webp" width="25%" height="25%"/>','sakurairo_csf'),
-      ),
-
-      array(
-        'type'     => 'callback',
-        'function' =>   function (){
-          ?>
-          <div>
-           <h5><?=__("Reset to API providers' default options","sakurairo_csf")?></h5>
-           <div class="chatgpt_config_defaults">
-           <button data-name="postchat">
-           <?=__("PostChat","sakurairo_csf")?>
-           </button>
-           <button data-name="openai">
-           <?=__("OpenAI","sakurairo_csf")?>
-           </button>
-          </div>
-           <script>
-        const defaults = {
-          postchat:{
-            chatgpt_endpoint:"https://ai.tianli0.top/v1/chat/completions",
-            chatgpt_model:"tianli"
-          },
-          openai:{
-            chatgpt_endpoint:"https://api.openai.com/v1/chat/completions",
-            chatgpt_model:"gpt-4o-mini",
-          }
-            }
-        document.querySelector(".chatgpt_config_defaults").addEventListener('click',(e)=>{
-          if(e.target.tagName === "BUTTON"){
-            const name = e.target.dataset.name
-
-            const def = defaults[name]
-            if(!def)return
-            e.preventDefault()
-            e.stopPropagation()
-            try {
-            for(const key in def){
-            document.querySelector(`input[name="iro_options[${key}]"]`).value = def[key]
-            }
-            alert('<?=__("Reset successfully","sakurairo_csf")?>')
-
-            } catch (error) {
-          alert("<?=__("Failed to reset","sakurairo_csf")?>" )
-          console.error(error)
-            }
-          }
-        })
-           </script> 
-         </div>
-          <?php
-         },
-      ),
-
-      array(
-        'id' => 'chatgpt_endpoint',
-        'type' => 'text',
-        'title' => __('ChatGPT Base URL','sakurairo_csf'),
-        'desc' => __('Fill in the ChatGPT Base URL','sakurairo_csf'),
-        'default' => 'https://api.openai.com/v1/chat/completions'
-      ),
-
-      array(
-        'id' => 'chatgpt_access_token',
-        'type' => 'text',
-        'title' => __('ChatGPT API keys','sakurairo_csf'),
-        'desc' => __('Fill in Your ChatGPT API keys, please refer to <a href="https://platform.openai.com/account/api-keys">OpenAI Website</a> for further information.','sakurairo_csf'),
-      ),
-
-      array(
-        'id' => 'chatgpt_max_tokens',
-        'type' => 'slider',
-        'title' => __('ChatGPT Max Tokens', 'sakurairo_csf'),
-        'desc' => __('Maximum number of words to be sent per segment', 'sakurairo_csf'),
-        'step' => '100',
-        'min' => '1000',
-        'max' => '32700',
-        'default' => '7000'
-      ),
-
-      array(
-        'id' => 'chatgpt_model',
-        'type' => 'text',
-        'title' => __('ChatGPT Model','sakurairo_csf'),
-        'descr' => __('Only models support Chat Completion API can be used. The default is "gpt-4o-mini. View https://platform.openai.com/docs/models/overview for further info.','sakurairo_csf'),
-        "default" => "gpt-4o-mini"
-      ),
-      array(
-        'id' => 'chatgpt_api_request_timeout',
-        'type' => 'slider',
-        'title' => __('ChatGPT API Request Timeout', 'sakurairo_csf'),
-        'desc' => __('The maximum time to wait for a response from the AI service. Increase if you experience frequent "request timed out" errors.', 'sakurairo_csf'),
-        'step' => '1',
-        'min' => '5',
-        'max' => '360',
-        'default' => '30'
-      ),
-      array(
-        'id' => 'chatgpt_auto_article_summarize',
-        'type' => 'switcher',
-        'title' => __('ChatGPT Auto Article Summarize','sakurairo_csf'),
-        'label' => __('After turning on, title and context of your articles will be automatically sent to ChatGPT to generate excerpts when you save your articles.','sakurairo_csf'),
-        'default' => false
-      ),
-
-      array(
-        'type'    => 'content',
-        'content'=> __('Each update of your post will trigger a request to generate a summary. Due to current API limitations, if your article exceeds 4097 Token, the system will only send the unexceeded portion to generate a summary','sakurairo_csf'),
-      ),
-
-      array(
-        'id' => 'chatgpt_exclude_ids',
-        'type' => 'text',
-        'title' => __('Article IDs that do not Require ChatGPT Summarize','sakurairo_csf'),
-        'desc' => __('Those articles will never be sent to ChatGPT for excerpt generation. Split each id with a ",".','sakurairo_csf'),
-        'default'     => ''
-      ),
-
-      array(
-        'id' => 'chatgpt_init_prompt',
-        'type' => 'textarea',
-        'title' => __('ChatGPT Article Summarize Init Prompt','sakurairo_csf'),
-        'desc' => __('Init Prompt instructs AI how to generate summaries for your articles. Init Prompt will be passed to ChatGPT as "system" role','sakurairo_csf'),
-        'default' => '请以作者的身份，以激发好奇吸引阅读为目的，结合文章核心观点来提取的文章中最吸引人的内容，为以下文章编写一个用词精炼简短、110字以内、与文章语言一致的引言。'
-      ),
-
-      array(
-        'id' => 'chatgpt_annotations_prompt',
-        'type' => 'textarea',
-        'title' => __('ChatGPT Article Annotations Init Prompt','sakurairo_csf'),
-        'desc' => __('Init Prompt instructs AI how to generate annotations for your articles. Init Prompt will be passed to ChatGPT as "system" role','sakurairo_csf'),
-        'default' => "分析以下文章正文内容(排除标题及引语类文本)，用最认真的态度和较为严格的识别标准筛选出专业术语、复杂概念、事件、社会热点、网络黑话烂梗热词、晦涩难懂、与文章语言不同的名词，并根据文章主要语言提供对应语言的简短解释。若文章出现与“事件”，“热点”，“介绍”等具有提示上下文功能的含义的名词时，请务必用最高优先级在前后查找符合要求的名词。名词选取时需要排除日常常用的名词、非著名人物的人名。仅返回JSON格式，格式为：{\"术语1\":\"解释1\", \"术语2\":\"解释2\", ...}。注意不要出现在原文中并没有出现的名词，生成的名词越多越好：\n\n",
-      ),
-
-      array(
-        'type'     => 'callback',
-        'function' =>   function (){
-          ?>
-          <div>
-           <h5><?=__("ChatGPT API self test","sakurairo_csf")?></h5>
-           <label for="chatgpt_post_id">post_id: </label>
-           <input type="text" id="chatgpt_post_id" value="" required pattern="\d+"/>
-           <button>
-           <?=__("TEST","sakurairo_csf")?>
-           </button>
-           <br>
-           <label><?=__("Results: ","sakurairo_csf")?></label>
-           <p id="chatgpt_result"></p>
-           <script>
-             /**@type {HTMLInputElement} */
-             const input = document.querySelector("#chatgpt_post_id");
-             input.nextElementSibling.addEventListener('click',async (e)=>{
-               e.stopPropagation()
-               e.preventDefault()
-               const btn = e.currentTarget
-               try{
-                 btn.disabled = true
-                 if(input.checkValidity()){
-                 chatgpt_result.innerHTML = "<?=__("Waiting for response...","sakurairo_csf")?>"
-                 const resp = await fetch(`/wp-json/sakura/v1/chatgpt?post_id=${input.value}`,{
-                   headers:{'X-WP-Nonce':"<?=wp_create_nonce( 'wp_rest' )?>"}
-                 })
-                 const data = await resp.text()
-               try{
-                 chatgpt_result.textContent = JSON.stringify(JSON.parse(data),null,2)
-               }catch{
-                 chatgpt_result.innerHTML = data.replaceAll(/\\u[\da-f]{4}/gi,(m)=>String.fromCharCode(parseInt(m.slice(2),16)))
-               }
-               }else{
-                 chatgpt_result.textContent = "<?=__("Malformed post_id: ","sakurairo_csf")?>"+input.validationMessage
-               }
-               }finally{
-                 btn.disabled = false
-               }
-             })
-           </script> 
-         </div>
-          <?php
-         },
-      ),
-      
-      )
-    ) );
+  
 
   Sakurairo_CSF::createSection( $prefix, array(
     'parent' => 'others', 
     'title' => __('Low Use Options','sakurairo_csf'),
     'icon' => 'fa fa-low-vision',
     'fields' => array(
-
-      array(
+        array(
         'type' => 'submessage',
         'style' => 'info',
         'content' => __('You can click <a href="https://docs.fuukei.org/Sakurairo/Others/#%E4%BD%8E%E4%BD%BF%E7%94%A8%E8%AE%BE%E7%BD%AE">here</a> to learn how to set the options on this page','sakurairo_csf'),
       ),
-
-      array(
+        array(
         'id' => 'statistics_api',
         'type' => 'radio',
         'title' => __('Statistics API','sakurairo_csf'),
@@ -3707,8 +3482,7 @@ $prefix = 'iro_options';
         ),
         'default' => 'theme_build_in'
       ),
-
-      array(
+        array(
         'id' => 'statistics_format',
         'type' => 'select',
         'title' => __('Statistics display format','sakurairo_csf'),
@@ -3721,15 +3495,7 @@ $prefix = 'iro_options';
         ),
         'default' => 'type_1'
       ),
-
-      array(
-        'id' => 'google_analytics_id',
-        'type' => 'text',
-        'title' => __('Google Analytics Id','sakurairo_csf'),
-        'label' => __('If you already have a plugin to handle it, please keep here empty.','sakurairo_csf'),
-      ),
-
-      array(
+        array(
         'id' => 'iro_captcha_level',
         'type' => 'slider',
         'title' => __('Captcha Level', 'sakurairo_csf'),
@@ -3739,33 +3505,20 @@ $prefix = 'iro_options';
         'max' => '100',
         'default' => '60'
       ),
-
-      array(
+        array(
         'id' => 'site_custom_style',
         'type' => 'code_editor',
         'title' => __('Custom CSS Styles','sakurairo_csf'),
         'desc' => __('Fill in the CSS code without writing style tag','sakurairo_csf'),
       ),
-
-      array(
+        array(
         'id'=>'site_header_insert',
         'type'     => 'code_editor',
         'sanitize' => false,
         'title' => __('Code inserted in the header','sakurairo_csf'),
         'desc' => __('Insert HTML code right before </head>.','sakurairo_csf'),
       ),
-
-      array(
-        'id' => 'time_zone_fix',
-        'type' => 'slider',
-        'title' => __('Timezone Fix','sakurairo_csf'),
-        'desc' => __('Slide to adjust. If the comment has a time difference problem, adjust it here, fill in an integer. Calculation method: actual time = time of display error - the integer you entered (in hours)','sakurairo_csf'),
-        'step' => '1',
-        'max' => '24',
-        'default' => '0'
-      ),
-
-      array(
+        array(
         'id' => 'gravatar_proxy',
         'type' => 'select',
         'title' => __('Gravatar Service Proxy','sakurairo_csf'),
@@ -3778,8 +3531,7 @@ $prefix = 'iro_options';
         ),
         'default'     => 'weavatar.com/avatar'
       ),
-
-      array(
+        array(
         'id' => 'custom_proxy_address_of_gravatar',
         'type' => 'text',
         'title' => __('Custom Proxy Address','sakurairo_csf'),
@@ -3787,199 +3539,79 @@ $prefix = 'iro_options';
         'dependency' => array( 'gravatar_proxy', '==', 'custom_proxy_address_of_gravatar', '', 'true' ),
         'default'     => 'gravatar.com/avatar'
       ),
-
-      array(
+        array(
         'id' => 'ghcard_proxy',
         'type' => 'switcher',
         'title' => __('GitHub repository card proxy','sakurairo_csf'),
         'desc' => __('Use your server proxy to get the github repository card image so that Chinese users who cannot access vercel.app can see it','sakurairo_csf'),
         'default' => false
       ),
-
-      array(
-        'type' => 'subheading',
-        'content' => __('Lightbox','sakurairo_csf'),
-      ),
-
-      array(
-        'id' => 'lightbox',
-        'type' => 'select',
-        'title' => __('lightbox','sakurairo_csf'),
-        'desc' => __('Choose a image lightbox effect which you want to use,and additional JQ libraries will be loaded when using fancybox','sakurairo_csf'),
-        'options'     => array(
-          'off'  => __('off','sakurairo_csf'),
-          'baguetteBox'  => __('baguetteBox','sakurairo_csf'),
-          'fancybox'  => __('fancybox','sakurairo_csf'),
-          'lightgallery' => __('lightgallery','sakurairo_csf'),
-        ),
-        'default'     => 'off'
-      ),
-
-      array(
-        'type'    => 'content',
-        'content'=>__('<strong>Attension: Please read <a href="https://github.com/sachinchoolur/lightGallery#license">License Instruction</a> before use.</strong>'
-        .'<br/><strong><a href="https://www.lightgalleryjs.com/demos/thumbnails/">Demos</a></strong> | <strong><a href="https://www.lightgalleryjs.com/docs/settings/">Reference</a></strong> | <strong><a href="https://fastly.jsdelivr.net/npm/lightgallery@latest/plugins/">Plugin List</a></strong> '
-        .'<br/> Please write settings in JavaScript. An example has been provided as default setting.'
-        .'<br/> It should be captiable for Most User using WordPress Guttenberg Editor.'
-        .'<br/>Submit new discussion on Github for assistance. https://github.com/mirai-mamori/Sakurairo/discussions','sakurairo_csf')       ,
-        'dependency' => array( 'lightbox', '==', 'lightgallery', '', 'true' ),
-      ),
-
-      array(
-        'type'    => 'submessage',
-        'style'   => 'warning',
-        'content'=>__('Start from Sakurairo v2.4.0, plugins names in LightGallery option follow the form cite in official document (eg. lgHash instead of "hash")','sakurairo_csf')       ,
-        'dependency' => array( 'lightbox', '==', 'lightgallery', '', 'true' ),
-      ),
-
-      array(
-        'id' => 'lightgallery_option',
-        'type' => 'code_editor',
-        'sanitize' => false,
-        'title' => __('LightGallery Lightbox Effect Options','sakurairo_csf'),
-        'dependency' => array( 'lightbox', '==', 'lightgallery', '', 'true' ),
-        'default' => '{
-          "plugins":["lgHash","lgZoom"],
-          "supportLegacyBrowser":false,
-          "selector":"figure > img"
-        }'
-      ), 
-
-      array(
+        array(
         'type' => 'subheading',
         'content' => __('Code Highlighting','sakurairo_csf'),
       ),
-      
-      array(
-        'type'    => 'content',
-        'content' => __('<p><strong>Highlight.js:</strong> Default. Automatic language recognition. </p>'
-        .' <p><strong>Prism.js:</strong> Requires a language to be specified, see <a href="https://prismjs.com/#basic-usage">basic usage</a> and <a href="https://prismjs.com/plugins/file-highlight/">How to code highlight dynamically loaded files</a>. </p>'
-        .' <p><strong>Custom:</strong> For cases where another configuration is available. </p>','sakurairo_csf'),
-      ),
-
-      array(
+        array(
         'id' => 'code_highlight_method',
         'type' => 'select',
         'title' => __('Code Highlight Method','sakurairo_csf'),
         'options' => array(
           'hljs' => 'highlight.js',
-          'prism' => 'Prism.js',
           'custom' => __('Custom Program','sakurairo_csf'),
         ),
         "default" => "hljs"
       ),
-
-      array(
-        'id' => 'code_highlight_prism_line_number_all',
-        'type' => 'switcher',
-        'title' => __('Prism.js: Add Line Number Display for All Code Blocks','sakurairo_csf'),
-        'dependency' => array(
-          array( 'code_highlight_method', '==', 'prism', '', 'true' ),
-        ),
-        'desc' => __('See the <a href="https://prismjs.com/plugins/line-numbers/">plugin description documentation</a>','sakurairo_csf'),
-      ),
-
-      array(
-        'id' => 'code_highlight_prism_autoload_path',
-        'type' => 'text',
-        'title' => __('Prism.js: Autoload Address','sakurairo_csf'),
-        'dependency' => array(
-          array( 'code_highlight_method', '==', 'prism', '', 'true' ),
-        ),
-        'desc' => __('Leave blank to use default values','sakurairo_csf'),
-        'default'=>'https://fastly.jsdelivr.net/npm/prismjs@1.23.0/'
-      ),
-
-      array(
-        'id' => 'code_highlight_prism_theme_light',
-        'type' => 'text',
-        'title' => __('Prism.js: Code Highlight Theme','sakurairo_csf'),
-        'desc' => __('Relative to autoload address. Leave blank to use default values','sakurairo_csf'),
-        'dependency' => array(
-          array( 'code_highlight_method', '==', 'prism', '', 'true' ),
-        ),
-        'default' => 'themes/prism.min.css'
-      ), 
-      
-      array(
-        'id' => 'code_highlight_prism_theme_dark',
-        'type' => 'text',
-        'title' => __('Prism.js: Code Highlight Theme (Dark Mode)','sakurairo_csf'),
-        'desc' => __('Relative to autoload address. Leave blank to use default values','sakurairo_csf'),
-        'dependency' => array(
-          array( 'code_highlight_method', '==', 'prism', '', 'true' ),
-        ),
-        'default' => 'themes/prism-tomorrow.min.css'
-      ),
-
-      array(
+        array(
         'id' => 'enable_theme_mathjax',
         'type' => 'switcher',
         'title' => __('Enable Built-in MathJax','sakurairo_csf'),
         'label' => __('Disable this option if MathJax is provided by other methods.','sakurairo_csf'),
         'default' => true
       ),
-
-      array(
+        array(
         'type' => 'submessage',
         'style' => 'danger',
         'content' => __('The following Options are not recommended to be modified blindly, please use them under the guidance of others','sakurairo_csf'),
       ),
-
-      array(
-        'id' => 'image_cdn',
-        'type' => 'text',
-        'title' => __('Image CDN','sakurairo_csf'),
-        'desc' => __('Note: fill in the format https://cdn.example.org, DO NOT add a slash at the end of the url. This means that images with original path http://cdn.example.org/wp-content/uploads/2018/05/xx.png will be loaded from http://cdn.example.org/2018/05/xx.png','sakurairo_csf'),
-        'default' => ''
-      ),
-
-      array(
+        array(
         'id' => 'classify_display',
         'type' => 'text',
         'title' => __('Articles Categories (Do not display)','sakurairo_csf'),
         'desc' => __('Fill in category ID, seperate in English" , " when more than one','sakurairo_csf'),
       ),
-
-      array(
+        array(
         'id' => 'image_category',
         'type' => 'text',
         'title' => __('Image Display Category','sakurairo_csf'),
         'desc' => __('Fill in category ID, seperate in English" , " when more than one','sakurairo_csf'),
       ),
-
-      array(
+        array(
         'id' => 'cookie_version',
         'type' => 'text',
         'title' => __('Version Control','sakurairo_csf'),
         'desc' => __('Used to update front-end cookies and browser cache, can use any string','sakurairo_csf'),
       ),
-
-      array(
+        array(
         'id'    => 'hide_login_portal',
         'type'  => 'switcher',
         'title' => __('Hide Login Portal','sakurairo_csf'),
         'label'   => __('Hide login address in theme as much as possible, if you used plugins to hide this.','sakurairo_csf'),
         'default' => false,
       ),
-
-      array(
+        array(
         'id' => 'fontawesome_source',
         'type' => 'text',
         'title' => __('Fontawesome Source','sakurairo_csf'),
         'desc' => __('The source link of Fontawesome icons style','sakurairo_csf'),
         'default' => "https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css",
       ),
-
-      array(
+        array(
         'id'    => 'dev_mode',
         'type'  => 'switcher',
         'title' => __('Dev Mode','sakurairo_csf'),
         'label'   => __('Enable dev mode to diable css minify','sakurairo_csf'),
         'default' => false,
       ),
-
-      array(
+        array(
         'id' => 'php_notice_filter',
         'type' => 'select',
         'title' => __('PHP Notice Filter','sakurairo_csf'),
@@ -3990,8 +3622,8 @@ $prefix = 'iro_options';
         ),
         "default" => "normal",
         'desc' => __('It is recommended to set it to normal to block log information that does not affect usage.','sakurairo_csf'),
-      ),
-    )
+      )
+      )
   ) );
 
   Sakurairo_CSF::createSection($prefix, array(
@@ -4008,32 +3640,10 @@ $prefix = 'iro_options';
   ) );
 
   Sakurairo_CSF::createSection($prefix, array(
-    'title' => __('About Theme','sakurairo_csf'),
+    'title' => __('资源与更新','sakurairo_csf'),
     'icon'        => 'fa fa-paperclip',
     'fields'      => array(
-
-      array(
-        'type'    => 'subheading',
-        'content' => __('Version Info','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<img src="https://s.nmxc.ltd/sakurairo_vision/@3.0/series/headlogo.webp"  alt="Theme Information" />','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'submessage',
-        'style'   => 'normal',
-        'content' => sprintf(__('Theme Sakurairo Version %s | Internal Version %s | <a href="https://github.com/mirai-mamori/Sakurairo">Project Address</a>','sakurairo_csf'), IRO_VERSION, INT_VERSION), 
-      ),
-
-      array(
-        'type'    => 'subheading',
-        'content' => __('Update Related','sakurairo_csf'),
-      ),
-
-      array(
+        array(
         'id'          => 'iro_update_source',
         'type'        => 'image_select',
         'title' => __('Theme Update Source','sakurairo_csf'),
@@ -4045,8 +3655,7 @@ $prefix = 'iro_options';
         'desc' => __('If you are using a server set up in mainland China, please use the Upyun source or the official theme source as your theme update source','sakurairo_csf'),
         'default'     => 'github'
       ),
-
-      array(
+        array(
         'id' => 'channel_validate_value',
         'type' => 'text',
         'title' => __('Theme Update Test Channel Disclaimer','sakurairo_csf'),
@@ -4057,8 +3666,7 @@ $prefix = 'iro_options';
         ),
         'desc' => __('Please copy the text in quotes after <strong>ensure that you have carefully understood the risks associated with participating in the test and are willing to assume all consequences at your own risk</strong> (including but not limited to possible data loss) into the options text box <strong> "I agree and am willing to bear all unexpected consequences"</strong>','sakurairo_csf'),
       ),
-
-      array(
+        array(
         'id' => 'iro_update_channel',
         'type' => 'radio',
         'title' => __('Theme Update Channel','sakurairo_csf'),
@@ -4076,29 +3684,21 @@ $prefix = 'iro_options';
         ),
         'default' => 'stable'
       ),
-
-      array(
-        'type' => 'subheading',
-        'content' => __('Resource Control','sakurairo_csf'),
-      ),
-
-      array(
+        array(
         'id' => 'core_library_basepath',
         'type' => 'switcher',
         'title' => __('Provide Critical Frontend Resource locally','sakurairo_csf'),
         'label' => __('Enabeld by default. Critical resources are those resources whose loading performance will have a significant impact on the user experience.','sakurairo_csf'),
         'default' => true
       ),
-
-      array(
+        array(
         'id' => 'shared_library_basepath',
         'type' => 'switcher',
         'title' => __('Provide Other Frontend Resource locally','sakurairo_csf'),
         'label' => __('Less important frontend resource in the theme\'s folder.','sakurairo_csf'),
         'default' => false
       ),
-
-      array(
+        array(
         'id' => 'lib_cdn_path',
         'type' => 'image_select',
         'title' => __('Public CDN Basepath','sakurairo_csf'),
@@ -4109,81 +3709,21 @@ $prefix = 'iro_options';
         ),
         'default'     => 'https://s.nmxc.ltd/sakurairo/@'
       ),
-
-      array(        
+        array(        
       'id' => 'external_vendor_lib',
       'type' => 'switcher',
       'title' => __('Provide 3rd-party library from Public CDN','sakurairo_csf'),
       'label' => __('When disabled, 3rd-party dependencies, which have been built to bundles along with themes\'s entry script, will be loaded from the exact same origin with Critical Frontend Resource. ','sakurairo_csf'),
       'default' => false
     ),
-
-      array(
+        array(
         'id' => 'vision_resource_basepath',
         'type' => 'text',
         'title' => __('Vision Resource Basepath','sakurairo_csf'),
         'desc' => __('This link directory structure needs to be consistent with the <a href="https://github.com/Fuukei/Sakurairo_Vision">Sakurairo Vision</a> repositories officially provided by fuukei, otherwise some resources 404 may appear. The image source officially provided by <a href="https://waf.pro/">WAFPRO</a> is adopted by default.','sakurairo_csf'),
         'default' => "https://s.nmxc.ltd/sakurairo_vision/@3.0/"
       ),
-
-      array(
-        'type' => 'subheading',
-        'content' => __('Theme Contributors','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<img src="https://fuukei-api.nyat.icu/api/contributors" alt="Theme Contributors" width="100%" height="100%" />','sakurairo_csf'),
-      ),
-
-      array(
-        'type' => 'subheading',
-        'content' => __('Privacy information','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<p>The theme respects your privacy</p>
-        <p>However, when you use a service provider pre-populated by the theme to provide relevant services in mainland China, the service provider may collect data about your visitors and compile statistics</p>
-        <p>You can reduce the amount of information sent to third parties by localising the theme-related resources, which are pre-configured with options for you to modify</p>','sakurairo_csf'),
-      ),
-
-      array(
-        'id' => 'send_theme_version',
-        'type' => 'switcher',
-        'title' => __('Send Theme Version to Fuukei','sakurairo_csf'),
-        'label' => __('The theme will only send time and version information to Fuukei officials and the data will be cleaned regularly and used only to count version updates.','sakurairo_csf'),
-        'default' => false
-      ),
-
-      array(
-        'type' => 'subheading',
-        'content' => __('Reference Information','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<p>Fluent Design Icon Referenced by Paradox Fluent Icon Pack</p>
-        <p>MUH2 Design Icon Referenced by 缄默 <a href="https://www.coolapk.com/apk/com.muh2.icon">MUH2 Icon Pack</a></p>','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'subheading',
-        'content' => __('Dependency Information','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<p>Options Framework Relies on the Codestar Open Source <a href="https://github.com/Codestar/codestar-framework">Codestar Framework</a> Project</p>
-        <p>Update Function Relies on YahnisElsts Open Source <a href="https://github.com/YahnisElsts/plugin-update-checker">Plugin Update Checker</a> Project</p>
-        <p>Visual Editor Related Functions Relies on Themeum Open Source <a href="https://github.com/themeum/kirki">Kirki</a> Project</p>','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<img src="https://img.shields.io/github/v/release/mirai-mamori/Sakurairo.svg?style=flat-square"  alt="Theme latest version" style="border-radius: 3px;" />  <img src="https://img.shields.io/github/release-date/mirai-mamori/Sakurairo?style=flat-square"  alt="Theme latest version release date" style="border-radius: 3px;" />  <img src="https://data.jsdelivr.com/v1/package/gh/mirai-mamori/Sakurairo/badge"  alt="Theme CDN resource access" style="border-radius: 3px;" />','sakurairo_csf'),
-      ),
-
-    )
+        
+      )
   ) );
 }

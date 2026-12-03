@@ -63,11 +63,13 @@ header('X-Frame-Options: SAMEORIGIN');
 
     <!-- 优化资源加载 -->
     <meta http-equiv="x-dns-prefetch-control" content="on">
-    <link rel="preconnect" href="https://<?= esc_attr(iro_opt('gfonts_api', 'fonts.googleapis.com')); ?>">
-    <link rel="preconnect" href="https://s4.zstatic.net" crossorigin>
+    <?php $iro_gfonts_host = iro_opt('gfonts_api', 'fonts.googleapis.com'); if ( ! empty( $iro_gfonts_host ) ) : ?>
+    <link rel="preconnect" href="https://<?= esc_attr( $iro_gfonts_host ); ?>">
+    <?php endif; ?>
+    <link rel="preconnect" href="https://cdn.auhaijpan.top" crossorigin>
 
-    <link rel="preload" href="<?php echo (iro_opt('fontawesome_source','https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css') ?? 'https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css')?>" as="style">
-    <link rel="stylesheet" href="<?php echo (iro_opt('fontawesome_source','https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css') ?? 'https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css')?>" type="text/css" media="all" />
+    <link rel="preload" href="<?php echo (iro_opt('fontawesome_source','https://cdn.auhaijpan.top/assets/fontawesome/6.7.2/css/all.min.css') ?? 'https://cdn.auhaijpan.top/assets/fontawesome/6.7.2/css/all.min.css')?>" as="style">
+    <link rel="stylesheet" href="<?php echo (iro_opt('fontawesome_source','https://cdn.auhaijpan.top/assets/fontawesome/6.7.2/css/all.min.css') ?? 'https://cdn.auhaijpan.top/assets/fontawesome/6.7.2/css/all.min.css')?>" type="text/css" media="all" />
     
     <link rel="shortcut icon" href="<?= esc_url(iro_opt('favicon_link', '')); ?>" />
     
